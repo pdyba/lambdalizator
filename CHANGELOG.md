@@ -456,6 +456,11 @@ Released 2026-08-08
 
 - Bump cryptography to avoid already known vulnerabilities
 
+### Version 0.10.5
+Unreleased
+
+- Fix `IndexError` when `CORSResource` has no allowed origins (#75)
+
 ### Version 0.11.0
 Release ETA 2026-12-31 ;)
 

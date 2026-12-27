@@ -142,10 +142,11 @@ class CORSResource(Resource):
         super().__init__(event)
         cors_headers = cors_headers or CORS_HEADERS.value
         self._resp_headers = {
-            ALLOW_ORIGIN_HEADER: self._get_allowed_origins(origins or CORS_ORIGIN.value),
             "Access-Control-Allow-Headers": ", ".join([*self._cors_headers, *cors_headers]),
             "Access-Control-Allow-Methods": ", ".join([*methods, "OPTIONS"]),
         }
+        if allowed_origins := origins or CORS_ORIGIN.value:
+            self._resp_headers[ALLOW_ORIGIN_HEADER] = self._get_allowed_origins(allowed_origins)
 
     def __call__(self) -> Response:
         if self.method == "OPTIONS":
