@@ -287,6 +287,22 @@ class TestCORSResource:
         )
         return cors_handler
 
+    @patch.dict(environ)
+    def test_cors_origin_header_omitted_when_env_is_unset(self) -> None:
+        del environ["CORS_ORIGIN"]
+        assert ALLOW_ORIGIN_HEADER not in self.make_cors_handler().resp_headers_json
+
+    @patch.dict(environ, {"CORS_ORIGIN": ""})
+    def test_options_without_allowed_origins(self) -> None:
+        inst = self.make_cors_handler(req_origin=ORIGIN_EXAMPLE)
+        inst.method = "OPTIONS"
+
+        resp = inst()
+
+        assert resp.status_code == HTTPStatus.NO_CONTENT
+        assert ALLOW_ORIGIN_HEADER not in resp.headers
+        assert resp.headers["Access-Control-Allow-Methods"] == "GET, POST, OPTIONS"
+
     def test_cors_origin_headers_from_env_are_correct_1(self) -> None:
         assert self.make_cors_handler().resp_headers_json[ALLOW_ORIGIN_HEADER] == ORIGIN_LOCALHOST
 

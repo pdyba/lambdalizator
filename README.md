@@ -47,7 +47,9 @@ Lambdalizator can be configured using the following environment variables:
 #### Lambdalizator configuration 
 - `LOGGING_LEVEL` - log level used in the application. Defaults to INFO.
 - `CORS_HEADERS` - a list of additional headers that should be supported.
-- `CORS_ORIGIN` - a list of allowed origins that should be supported.
+- `CORS_ORIGIN` - a comma-separated list of allowed origins. If unset
+  or empty, `CORSResource` omits `Access-Control-Allow-Origin` unless
+  allowed origins are passed to the constructor.
 
 #### AWS related configuration
 - `AWS_LAMBDA_FUNCTION_NAME` - defined by AWS Lambda environment used ATM only in EventAPI
