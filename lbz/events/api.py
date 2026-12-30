@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, ParamSpec, TypeVar
 from lbz._cfg import AWS_LAMBDA_FUNCTION_NAME, EVENTS_BUS_NAME
 from lbz.aws_boto3 import client
 from lbz.events.event import Event
-from lbz.misc import Singleton, get_logger
+from lbz.misc import Singleton, deprecated, get_logger
 
 if TYPE_CHECKING:
     from mypy_boto3_events.type_defs import PutEventsRequestEntryTypeDef
@@ -37,18 +37,41 @@ class EventAPI(metaclass=Singleton):
             f"sent={len(self._sent_events)} failed={len(self._failed_events)}>"
         )
 
-    def set_source(self, source: str) -> None:
+    @property
+    def source(self) -> str:
+        return self._source
+
+    @source.setter
+    def source(self, source: str) -> None:
         self._source = source
 
-    def set_resources(self, resources: list[str]) -> None:
-        self._resources = resources
+    @property
+    def resources(self) -> list[str]:
+        return self._resources
 
-    def set_bus_name(self, bus_name: str) -> None:
-        self._bus_name = bus_name
+    @resources.setter
+    def resources(self, resources: list[str]) -> None:
+        self._resources = resources
 
     @property
     def bus_name(self) -> str:
         return self._bus_name
+
+    @bus_name.setter
+    def bus_name(self, bus_name: str) -> None:
+        self._bus_name = bus_name
+
+    @deprecated(message="Use the source setter instead", version="0.11.0")
+    def set_source(self, source: str) -> None:
+        self.source = source
+
+    @deprecated(message="Use the resources setter instead", version="0.11.0")
+    def set_resources(self, resources: list[str]) -> None:
+        self.resources = resources
+
+    @deprecated(message="Use the bus_name setter instead", version="0.11.0")
+    def set_bus_name(self, bus_name: str) -> None:
+        self.bus_name = bus_name
 
     @property
     def sent_events(self) -> list[Event]:
