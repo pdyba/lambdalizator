@@ -55,8 +55,8 @@ class Resource:
             is_base64_encoded=event.get("isBase64Encoded", False),
             query_params=event["multiValueQueryStringParameters"],
         )
-        self._authz_collector.set_resource(self.get_name())
-        self._authz_collector.set_guest_permissions(self.get_guest_authorization())
+        self._authz_collector.resource_name = self.get_name()
+        self._authz_collector.guest_permissions = self.get_guest_authorization()
         self.response: Response = None  # type: ignore
 
     def __call__(self) -> Response:

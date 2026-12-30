@@ -52,9 +52,13 @@ class TestEventAPI:
     def test_settters(self, mocked_eventbridge: MagicMock, event_api: EventAPI) -> None:
         event = MyTestEvent({"x": 1})
         event_api.register(event)
-        event_api.set_resources(["Yy", "ZZ"])
-        event_api.set_source("orgin")
-        event_api.set_bus_name("magic-bus")
+        event_api.resources = ["Yy", "ZZ"]
+        event_api.source = "orgin"
+        event_api.bus_name = "magic-bus"
+
+        assert event_api.resources == ["Yy", "ZZ"]
+        assert event_api.source == "orgin"
+        assert event_api.bus_name == "magic-bus"
 
         event_api.send()
 
@@ -69,6 +73,31 @@ class TestEventAPI:
                 }
             ]
         )
+
+    def test__deprecated_setters__emit_warnings_and_update_properties(
+        self, event_api: EventAPI
+    ) -> None:
+        with pytest.deprecated_call(
+            match=(
+                r"set_resources - Use the resources setter instead "
+                r"\(will be removed in 0\.11\.0\)\."
+            )
+        ):
+            event_api.set_resources(["Yy", "ZZ"])
+        with pytest.deprecated_call(
+            match=r"set_source - Use the source setter instead \(will be removed in 0\.11\.0\)\."
+        ):
+            event_api.set_source("origin")
+        with pytest.deprecated_call(
+            match=(
+                r"set_bus_name - Use the bus_name setter instead \(will be removed in 0\.11\.0\)\."
+            )
+        ):
+            event_api.set_bus_name("magic-bus")
+
+        assert event_api.resources == ["Yy", "ZZ"]
+        assert event_api.source == "origin"
+        assert event_api.bus_name == "magic-bus"
 
     def test__sent_events__disallows_changing_its_content_outside_api(
         self, event_api: EventAPI
@@ -227,8 +256,8 @@ class TestEventAPI:
         event_api.register(event)
         event_api_1 = EventAPI()
         event_api_2 = EventAPI()
-        event_api_2.set_source("XXX")
-        event_api_2.set_resources(["a", "b"])
+        event_api_2.source = "XXX"
+        event_api_2.resources = ["a", "b"]
         event_api_3 = EventAPI()
 
         event_api_3.send()
