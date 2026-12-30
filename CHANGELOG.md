@@ -449,15 +449,35 @@ Released 2026-07-05
 
 - Replace python-jose with PyJWT with cryptography as a backend
 
-## 0.10.1
-
 ### Version 0.10.1
 Released 2026-08-08
 
 - Bump cryptography to avoid already known vulnerabilities
 
+### Version 0.10.2
+Released 2026-10-11
+
+- Bump pyjwt to avoid already known vulnerabilities
+
+### Version 0.10.3
+Released 2026-10-11
+
+- Bump urllib3 to avoid already known vulnerabilities
+
+### Version 0.10.4
+Released 2026-10-31
+
+- Bump certifi to avoid already known vulnerabilities
+
+### Version 0.10.5
+Released 2026-12-30
+
+- Bump docutils to avoid already known vulnerabilities
+
+## 0.11.x
+
 ### Version 0.11.0
-Release ETA 2026-12-31 ;)
+Release ETA 2027-12-31 ;)
 
 - Moves REST (API Gateway) related modules into one package
 - Moves exceptions to related packages
