@@ -6,19 +6,15 @@
 #
 backports-tarfile==1.2.0
     # via jaraco-context
-certifi==2026.10.23
+certifi==2026.11.20
     # via requests
-cffi==2.1.1
-    # via cryptography
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
     # via requests
-cryptography==51.0.1
-    # via secretstorage
-docutils==0.23.1
+docutils==0.23.2
     # via readme-renderer
 id==1.6.1
     # via twine
-idna==3.20
+idna==3.22
     # via requests
 importlib-metadata==9.0.1
     # via keyring
@@ -28,13 +24,9 @@ jaraco-context==6.1.2
     # via keyring
 jaraco-functools==4.6.0
     # via keyring
-jeepney==0.9.0
-    # via
-    #   keyring
-    #   secretstorage
 keyring==25.7.0
     # via twine
-markdown-it-py==4.2.0
+markdown-it-py==4.4.0
     # via rich
 mdurl==0.1.2
     # via markdown-it-py
@@ -42,15 +34,13 @@ more-itertools==11.1.0
     # via
     #   jaraco-classes
     #   jaraco-functools
-nh3==0.3.7
+nh3==0.3.8
     # via readme-renderer
-packaging==26.3
+packaging==26.4
     # via
     #   twine
     #   wheel
-pycparser==3.11
-    # via cffi
-pygments==2.21.0
+pygments==2.21.1
     # via
     #   readme-renderer
     #   rich
@@ -66,13 +56,9 @@ rfc3986==2.0.0
     # via twine
 rich==15.0.0
     # via twine
-secretstorage==3.5.0
-    # via keyring
 twine==7.0.0
     # via -r requirements-deploy.in
-typing-extensions==4.16.0
-    # via cryptography
-urllib3==2.8.0
+urllib3==2.8.1
     # via
     #   id
     #   requests

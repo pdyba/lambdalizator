@@ -4,15 +4,15 @@
 #
 #    pip-compile
 #
-boto3==1.43.123
+boto3==1.45.10
     # via lbz (setup.py)
-botocore==1.43.123
+botocore==1.45.10
     # via
     #   boto3
     #   s3transfer
 cffi==2.1.1
     # via cryptography
-cryptography==50.0.2
+cryptography==51.0.1
     # via lbz (setup.py)
 jmespath==1.1.0
     # via
@@ -24,9 +24,9 @@ pycparser==3.11
     # via cffi
 pyjwt==2.15.1
     # via lbz (setup.py)
-python-dateutil==2.9.0.post0
+python-dateutil==3.0.0
     # via botocore
-s3transfer==0.19.3
+s3transfer==0.19.5
     # via boto3
 six==1.17.0
     # via python-dateutil
@@ -35,5 +35,7 @@ typing-extensions==4.16.0
     #   cryptography
     #   multidict
     #   pyjwt
-urllib3==2.8.0
+tzdata==2026.6
+    # via python-dateutil
+urllib3==2.8.1
     # via botocore
